@@ -1,0 +1,10 @@
+{
+  "total_units_analyzed": 1000,
+  "failure_rate_percentage": 15.2,
+  "primary_root_cause": {
+    "category": "MATERIAL",
+    "suspect_attribute": "BATCH_D104",
+    "confidence_score": 0.99,
+    "summary": "Of 1000 units analyzed, 15.2% failed final pressure testing. The primary root cause is MATERIAL: BATCH_D104, identified via chi_square_test_of_independence (p=6.93e-81, Benjamini-Hochberg-adjusted p=1.11e-79, cramers_v=0.61), yielding a confidence score of 0.99. Other signals were investigated and ruled out as non-causal after conditioning on the primary suspect: dispenser_pressure_psi (mediator); operator_shift_id=OP_SHIFT_B (confound); operator_shift_id=OP_SHIFT_C (confound); operator_shift_id=OP_SHIFT_A (confound). The METHOD dimension could not be evaluated: No data stream captures Method-dimension attributes (e.g. dispense program version, work-instruction revision) in the required schema. This dimension could not be evaluated, not ruled out."
+  }
+}

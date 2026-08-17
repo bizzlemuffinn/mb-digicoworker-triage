@@ -1,0 +1,448 @@
+{
+  "cleaning_report": {
+    "corrected_counts": {
+      "operator_shift_id": 30,
+      "sealant_batch_id": 0
+    },
+    "unresolved_counts": {
+      "operator_shift_id": 0,
+      "sealant_batch_id": 0
+    },
+    "missing_counts": {
+      "operator_shift_id": 20,
+      "sealant_batch_id": 20,
+      "dispenser_pressure_psi": 7,
+      "nozzle_temp_c": 13,
+      "oven_temp_c": 12
+    },
+    "correction_examples": {
+      "operator_shift_id": [
+        "'SHIFT_B' -> 'OP_SHIFT_B'",
+        "' OP_SHIFT_B ' -> 'OP_SHIFT_B'",
+        "'SHIFT_B' -> 'OP_SHIFT_B'",
+        "' OP_SHIFT_B ' -> 'OP_SHIFT_B'",
+        "'SHIFT_C' -> 'OP_SHIFT_C'"
+      ]
+    }
+  },
+  "skipped_tests": [],
+  "all_association_tests": [
+    {
+      "feature": "dispenser_pressure_psi",
+      "dimension": "MACHINE",
+      "test_name": "welch_t_test",
+      "statistic": 9.529250234648678,
+      "p_value": 5.6232723806333445e-18,
+      "adjusted_p_value": 2.9990786030044504e-17,
+      "significant_after_correction": true,
+      "effect_size": 0.8651424745667379,
+      "effect_size_kind": "cohens_d",
+      "n_used": 993,
+      "detail": {
+        "mean_fail": 46.50062298061746,
+        "mean_pass": 45.04232084270935,
+        "n_fail": 152,
+        "n_pass": 841,
+        "mann_whitney_u": 93294.0,
+        "mann_whitney_p_value": 1.7480717131240995e-19
+      }
+    },
+    {
+      "feature": "nozzle_temp_c",
+      "dimension": "MACHINE",
+      "test_name": "welch_t_test",
+      "statistic": 1.5091626794429287,
+      "p_value": 0.13283395918625038,
+      "adjusted_p_value": 0.14168955646533374,
+      "significant_after_correction": false,
+      "effect_size": 0.13616855159681937,
+      "effect_size_kind": "cohens_d",
+      "n_used": 987,
+      "detail": {
+        "mean_fail": 185.44748855233289,
+        "mean_pass": 185.03786668354854,
+        "n_fail": 150,
+        "n_pass": 837,
+        "mann_whitney_u": 68090.0,
+        "mann_whitney_p_value": 0.09833601489911938
+      }
+    },
+    {
+      "feature": "oven_temp_c",
+      "dimension": "MACHINE",
+      "test_name": "welch_t_test",
+      "statistic": 0.6767918941982449,
+      "p_value": 0.49934424324489446,
+      "adjusted_p_value": 0.49934424324489446,
+      "significant_after_correction": false,
+      "effect_size": 0.06175999789627155,
+      "effect_size_kind": "cohens_d",
+      "n_used": 988,
+      "detail": {
+        "mean_fail": 150.150813227701,
+        "mean_pass": 149.99588728665012,
+        "n_fail": 147,
+        "n_pass": 841,
+        "mann_whitney_u": 64352.0,
+        "mann_whitney_p_value": 0.4265492901226412
+      }
+    },
+    {
+      "feature": "sealant_batch_id",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 369.5700514330854,
+      "p_value": 7.940670684659389e-76,
+      "adjusted_p_value": 6.352536547727511e-75,
+      "significant_after_correction": true,
+      "effect_size": 0.6140946974048053,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "degrees_of_freedom": 7,
+        "categories": [
+          "BATCH_A101",
+          "BATCH_B102",
+          "BATCH_C103",
+          "BATCH_D104",
+          "BATCH_E105",
+          "BATCH_F106",
+          "BATCH_G107",
+          "BATCH_H108"
+        ],
+        "min_expected_cell_count": 13.959183673469388
+      }
+    },
+    {
+      "feature": "operator_shift_id",
+      "dimension": "MAN",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 46.23704732846191,
+      "p_value": 9.114917514845387e-11,
+      "adjusted_p_value": 2.916773604750524e-10,
+      "significant_after_correction": true,
+      "effect_size": 0.2172110967221676,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "degrees_of_freedom": 2,
+        "categories": [
+          "OP_SHIFT_A",
+          "OP_SHIFT_B",
+          "OP_SHIFT_C"
+        ],
+        "min_expected_cell_count": 44.66938775510204
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_A101",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 8.35370439410691,
+      "p_value": 0.003849018155885603,
+      "adjusted_p_value": 0.005132024207847471,
+      "significant_after_correction": true,
+      "effect_size": 0.09232653008345948,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_A101",
+        "odds_ratio": 0.26011560693641617,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.044444444444444446,
+        "fail_rate_rest": 0.1662921348314607
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_B102",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 14.551354100872876,
+      "p_value": 0.0001363905954419397,
+      "adjusted_p_value": 0.0002980736959953027,
+      "significant_after_correction": true,
+      "effect_size": 0.12185368484824237,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_B102",
+        "odds_ratio": 0.20902154095482478,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.038461538461538464,
+        "fail_rate_rest": 0.17294117647058824
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_C103",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 14.384336969523611,
+      "p_value": 0.00014903684799765136,
+      "adjusted_p_value": 0.0002980736959953027,
+      "significant_after_correction": true,
+      "effect_size": 0.12115236220091141,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_C103",
+        "odds_ratio": 0.12319341619306204,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.02,
+        "fail_rate_rest": 0.17045454545454544
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_D104",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 362.7968525978543,
+      "p_value": 6.927615958925545e-81,
+      "adjusted_p_value": 1.1084185534280872e-79,
+      "significant_after_correction": true,
+      "effect_size": 0.6084413447472242,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_D104",
+        "odds_ratio": 30.83941605839416,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.6222222222222222,
+        "fail_rate_rest": 0.05
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_E105",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 8.948046105848546,
+      "p_value": 0.0027776652468788927,
+      "adjusted_p_value": 0.0040402403590965716,
+      "significant_after_correction": true,
+      "effect_size": 0.09555448336777396,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_E105",
+        "odds_ratio": 0.3249466369953222,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.058333333333333334,
+        "fail_rate_rest": 0.1686046511627907
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_F106",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 6.680803465855832,
+      "p_value": 0.009745668605125045,
+      "adjusted_p_value": 0.011994669052461594,
+      "significant_after_correction": true,
+      "effect_size": 0.08256601234000853,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_F106",
+        "odds_ratio": 0.3242541381702845,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.05555555555555555,
+        "fail_rate_rest": 0.1651685393258427
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_G107",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 5.3990870518688014,
+      "p_value": 0.020147287693751587,
+      "adjusted_p_value": 0.023025471650001815,
+      "significant_after_correction": true,
+      "effect_size": 0.07422447373950819,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_G107",
+        "odds_ratio": 0.484996607447,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.08571428571428572,
+        "fail_rate_rest": 0.16666666666666666
+      }
+    },
+    {
+      "feature": "sealant_batch_id=BATCH_H108",
+      "dimension": "MATERIAL",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 14.551354100872876,
+      "p_value": 0.0001363905954419397,
+      "adjusted_p_value": 0.0002980736959953027,
+      "significant_after_correction": true,
+      "effect_size": 0.12185368484824237,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "BATCH_H108",
+        "odds_ratio": 0.20902154095482478,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.038461538461538464,
+        "fail_rate_rest": 0.17294117647058824
+      }
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_A",
+      "dimension": "MAN",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 11.159545122488703,
+      "p_value": 0.0008360041870800031,
+      "adjusted_p_value": 0.0013376066993280049,
+      "significant_after_correction": true,
+      "effect_size": 0.10671125030340055,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "OP_SHIFT_A",
+        "odds_ratio": 0.48251882332986734,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.09570957095709572,
+        "fail_rate_rest": 0.18168389955686853
+      }
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_B",
+      "dimension": "MAN",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 44.93064455413852,
+      "p_value": 2.0413805316628227e-11,
+      "adjusted_p_value": 8.165522126651291e-11,
+      "significant_after_correction": true,
+      "effect_size": 0.21412051859598794,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "OP_SHIFT_B",
+        "odds_ratio": 3.332572741435473,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.2519280205655527,
+        "fail_rate_rest": 0.09137055837563451
+      }
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_C",
+      "dimension": "MAN",
+      "test_name": "chi_square_test_of_independence",
+      "statistic": 13.788664502940515,
+      "p_value": 0.00020456678135166527,
+      "adjusted_p_value": 0.00036367427795851604,
+      "significant_after_correction": true,
+      "effect_size": 0.11861730826201991,
+      "effect_size_kind": "cramers_v",
+      "n_used": 980,
+      "detail": {
+        "category": "OP_SHIFT_C",
+        "odds_ratio": 0.4292220113851992,
+        "used_fisher_exact": false,
+        "fail_rate_in_category": 0.08680555555555555,
+        "fail_rate_rest": 0.18352601156069365
+      }
+    }
+  ],
+  "conditional_independence_checks": [
+    {
+      "candidate_feature": "dispenser_pressure_psi",
+      "candidate_category": null,
+      "conditioned_on": "sealant_batch_id=BATCH_D104",
+      "test_name": "likelihood_ratio_test_nested_logit",
+      "statistic": 0.9493214691824505,
+      "degrees_of_freedom": 1,
+      "p_value": 0.329892071638606,
+      "candidate_coefficient": 0.12186425984565637,
+      "n_used": 973,
+      "remains_significant": false,
+      "used_regularized_fit": false
+    },
+    {
+      "candidate_feature": "operator_shift_id",
+      "candidate_category": "OP_SHIFT_B",
+      "conditioned_on": "sealant_batch_id=BATCH_D104",
+      "test_name": "likelihood_ratio_test_nested_logit",
+      "statistic": 0.35990631640697757,
+      "degrees_of_freedom": 1,
+      "p_value": 0.5485582695676953,
+      "candidate_coefficient": 0.14652097019030885,
+      "n_used": 980,
+      "remains_significant": false,
+      "used_regularized_fit": false
+    },
+    {
+      "candidate_feature": "operator_shift_id",
+      "candidate_category": "OP_SHIFT_C",
+      "conditioned_on": "sealant_batch_id=BATCH_D104",
+      "test_name": "likelihood_ratio_test_nested_logit",
+      "statistic": 0.15749805121913596,
+      "degrees_of_freedom": 1,
+      "p_value": 0.6914705244258124,
+      "candidate_coefficient": -0.11148847773230912,
+      "n_used": 980,
+      "remains_significant": false,
+      "used_regularized_fit": false
+    },
+    {
+      "candidate_feature": "operator_shift_id",
+      "candidate_category": "OP_SHIFT_A",
+      "conditioned_on": "sealant_batch_id=BATCH_D104",
+      "test_name": "likelihood_ratio_test_nested_logit",
+      "statistic": 0.07658978126482907,
+      "degrees_of_freedom": 1,
+      "p_value": 0.7819731601167317,
+      "candidate_coefficient": -0.07462945701633229,
+      "n_used": 980,
+      "remains_significant": false,
+      "used_regularized_fit": false
+    }
+  ],
+  "ruled_out_signals": [
+    {
+      "feature": "dispenser_pressure_psi",
+      "dimension": "MACHINE",
+      "univariate_p_value": 5.6232723806333445e-18,
+      "adjusted_p_value": 2.9990786030044504e-17,
+      "conditional_p_value": 0.329892071638606,
+      "classification": "MEDIATOR",
+      "explanation": "dispenser_pressure_psi is elevated on units from BATCH_D104, but this is a downstream physical side effect of the material root cause, not an independent driver \u2014 its association with failure disappears once sealant_batch_id is accounted for."
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_B",
+      "dimension": "MAN",
+      "univariate_p_value": 2.0413805316628227e-11,
+      "adjusted_p_value": 8.165522126651291e-11,
+      "conditional_p_value": 0.5485582695676953,
+      "classification": "CONFOUND",
+      "explanation": "OP_SHIFT_B appears associated with failure only because 74% of BATCH_D104 units happened to co-occur with it (operator_shift_id); it has no residual association with failure once sealant_batch_id is held constant, so it is a scheduling coincidence, not a cause."
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_C",
+      "dimension": "MAN",
+      "univariate_p_value": 0.00020456678135166527,
+      "adjusted_p_value": 0.00036367427795851604,
+      "conditional_p_value": 0.6914705244258124,
+      "classification": "CONFOUND",
+      "explanation": "OP_SHIFT_C appears associated with failure only because 12% of BATCH_D104 units happened to co-occur with it (operator_shift_id); it has no residual association with failure once sealant_batch_id is held constant, so it is a scheduling coincidence, not a cause."
+    },
+    {
+      "feature": "operator_shift_id=OP_SHIFT_A",
+      "dimension": "MAN",
+      "univariate_p_value": 0.0008360041870800031,
+      "adjusted_p_value": 0.0013376066993280049,
+      "conditional_p_value": 0.7819731601167317,
+      "classification": "CONFOUND",
+      "explanation": "OP_SHIFT_A appears associated with failure only because 14% of BATCH_D104 units happened to co-occur with it (operator_shift_id); it has no residual association with failure once sealant_batch_id is held constant, so it is a scheduling coincidence, not a cause."
+    }
+  ],
+  "dimension_data_gaps": [
+    {
+      "dimension": "METHOD",
+      "status": "NO_DATA_SOURCE",
+      "reason": "No data stream captures Method-dimension attributes (e.g. dispense program version, work-instruction revision) in the required schema. This dimension could not be evaluated, not ruled out."
+    }
+  ],
+  "multiple_comparison_method": "fdr_bh",
+  "alpha": 0.05
+}
